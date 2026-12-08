@@ -40,7 +40,7 @@ if ($block->isUserConnected($storeId)) { ?>
                     var config = {
                         "isCookieRestrictionModeEnabled": <?= /* @noEscape */ $block->isCookieRestrictionModeEnabled() ?>,
                         "currentWebsite": <?= /* @noEscape */ $block->getCurrentWebsiteId() ?>,
-                        "cookieName": "<?= /* @noEscape */ $block->getGDPRCookieName($storeId) ?>",
+                        "cookieName": "<?= $escaper->escapeJs($block->getGDPRCookieName($storeId)) ?>",
                         "isGdprEnabled": <?= /* @noEscape */ $block->isGdprEnabled($storeId) ?>,
                         "gdprOption": <?= /* @noEscape */ $block->getGdprOption($storeId) ?>
                     }
@@ -80,7 +80,7 @@ if ($block->isUserConnected($storeId)) { ?>
                     }
                     return true;
                 }());
-            pintrk("load", "<?= /* @noEscape */ $block->getTagId($storeId) ?>", {
+            pintrk("load", "<?= $escaper->escapeJs($block->getTagId($storeId)) ?>", {
                     <?php if ($block->getHashedEmailId()) { ?>
                         "em": "<?= /* @noEscape */ $block->getHashedEmailId() ?>"
                     <?php } ?>
